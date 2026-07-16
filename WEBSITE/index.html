@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Horizon | Luxury Room Experience</title>
+    <meta name="description"
+        content="Immerse yourself in a virtual walkthrough of our premium ocean suites. Interactive scroll animation and booking portal.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400&amp;family=Manrope:wght@400;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        try {
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        "colors": {
+                            "on-primary-container": "#c0d5c2",
+                            "on-surface-variant": "#434843",
+                            "on-secondary-fixed": "#2d1600",
+                            "surface-dim": "#dbdad5",
+                            "tertiary-fixed-dim": "#d7c3b0",
+                            "secondary-fixed-dim": "#f1bc8c",
+                            "on-error": "#ffffff",
+                            "primary-container": "#4a5d4e",
+                            "on-tertiary": "#ffffff",
+                            "secondary-fixed": "#ffdcbf",
+                            "secondary-container": "#fdc796",
+                            "on-secondary-fixed-variant": "#633f19",
+                            "outline-variant": "#c3c8c1",
+                            "on-primary": "#ffffff",
+                            "tertiary-container": "#655647",
+                            "error": "#ba1a1a",
+                            "on-tertiary-container": "#e0ccb9",
+                            "on-primary-fixed-variant": "#394b3d",
+                            "surface-container-high": "#eae8e3",
+                            "on-secondary": "#ffffff",
+                            "tertiary": "#4c3f31",
+                            "primary": "#334537",
+                            "surface-variant": "#e4e2dd",
+                            "surface-container-low": "#f5f3ee",
+                            "inverse-surface": "#30312e",
+                            "surface-bright": "#fbf9f4",
+                            "inverse-primary": "#b7ccb9",
+                            "background": "#fbf9f4",
+                            "on-surface": "#1b1c19",
+                            "surface-container": "#f0eee9",
+                            "secondary": "#7e562e",
+                            "on-background": "#1b1c19",
+                            "on-secondary-container": "#79512a",
+                            "on-tertiary-fixed-variant": "#524436",
+                            "on-error-container": "#93000a",
+                            "inverse-on-surface": "#f2f1ec",
+                            "surface-container-highest": "#e4e2dd",
+                            "on-primary-fixed": "#0e1f13",
+                            "on-tertiary-fixed": "#241a0e",
+                            "primary-fixed": "#d3e8d5",
+                            "surface": "#fbf9f4",
+                            "error-container": "#ffdad6",
+                            "outline": "#737872",
+                            "surface-tint": "#506354",
+                            "primary-fixed-dim": "#b7ccb9",
+                            "tertiary-fixed": "#f4dfcb",
+                            "surface-container-lowest": "#ffffff"
+                        },
+                        "borderRadius": {
+                            "DEFAULT": "0.125rem",
+                            "lg": "0.25rem",
+                            "xl": "0.5rem",
+                            "full": "0.75rem"
+                        },
+                        "spacing": {
+                            "section-gap": "120px",
+                            "margin-mobile": "20px",
+                            "gutter": "24px",
+                            "unit": "8px",
+                            "margin-desktop": "64px"
+                        },
+                        "fontFamily": {
+                            "label-md": ["Manrope"],
+                            "body-md": ["Manrope"],
+                            "body-lg": ["Manrope"],
+                            "headline-lg-mobile": ["Libre Caslon Text"],
+                            "headline-xl": ["Libre Caslon Text"],
+                            "headline-lg": ["Libre Caslon Text"]
+                        },
+                        "fontSize": {
+                            "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "400" }],
+                            "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+                            "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "400" }]
+                        }
+                    },
+                },
+            };
+        } catch (_e) { }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Preloader Screen -->
+    <div id="preloader" class="preloader">
+        <div class="loader-content">
+            <div class="loader-logo">
+                <span>H</span>
+            </div>
+            <h1 class="loader-title">The Horizon</h1>
+            <p class="loader-subtitle">Preparing your luxury walkthrough...</p>
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <div class="progress-text" id="progress-text">0%</div>
+        </div>
+    </div>
+
+    <!-- Main Experience -->
+    <div class="experience-container">
+
+        <!-- TopNavBar -->
+        <nav class="fixed top-0 left-0 right-0 z-50 py-6 transition-all duration-300 border-b border-transparent"
+            id="main-nav">
+            <div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop flex justify-between items-center">
+                <div class="font-headline-lg text-[#f3d9a2] text-2xl tracking-wide">Luxura Woods</div>
+                <div class="hidden md:flex gap-8 font-label-md text-label-md">
+                    <a href="#amenities"
+                        class="text-white/90 hover:text-[#f3d9a2] transition-colors cursor-pointer nav-menu-link">Specifications</a>
+                    <a href="#experience"
+                        class="text-white/90 hover:text-[#f3d9a2] transition-colors cursor-pointer nav-menu-link">Experience</a>
+                    <a href="#testimonials"
+                        class="text-white/90 hover:text-[#f3d9a2] transition-colors cursor-pointer nav-menu-link">Reviews</a>
+                </div>
+                <a href="#amenities"
+                    class="bg-secondary text-white px-6 py-2 font-label-md text-label-md hover:bg-primary transition-all hover:scale-105 active:scale-95 rounded-sm">Explore</a>
+            </div>
+        </nav>
+
+        <!-- Canvas for Image Frames -->
+        <canvas id="animation-canvas"></canvas>
+
+        <!-- Hero Title Overlay -->
+        <div id="hero-overlay"
+            class="fixed inset-0 z-10 flex flex-col items-center justify-center text-center pointer-events-none px-margin-mobile">
+            <h1 class="font-headline-xl text-headline-xl text-white drop-shadow-lg mb-4 text-5xl md:text-7xl">Luxura
+                Woods</h1>
+            <p
+                class="font-label-md text-label-md text-[#f3d9a2] uppercase tracking-[0.25em] drop-shadow-md bg-black/35 px-6 py-2 rounded-full backdrop-blur-[4px]">
+                the comfort of luxury rooms</p>
+        </div>
+
+        <!-- Scrollable container space to drive scroll frame logic -->
+        <div class="scroll-spacer"></div>
+
+        <!-- Appended Sections from code.html -->
+        <div class="relative z-10 bg-background text-on-surface font-body-md overflow-x-hidden">
+            <!-- Amenities Grid: Curated Comforts -->
+            <section id="amenities"
+                class="py-section-gap bg-surface-container-low px-margin-mobile md:px-margin-desktop">
+                <div class="max-w-7xl mx-auto">
+                    <div class="text-center mb-16 reveal">
+                        <h2 class="font-headline-lg text-headline-lg text-primary mb-4">Curated Comforts</h2>
+                        <div class="w-12 h-1 bg-secondary mx-auto"></div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+                        <!-- WiFi -->
+                        <div
+                            class="bg-surface p-10 group hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 reveal reveal-delay-1">
+                            <span
+                                class="material-symbols-outlined text-secondary text-4xl mb-6 group-hover:scale-110 transition-transform">wifi</span>
+                            <h3 class="font-label-md text-label-md text-primary mb-2">High-Speed Wi-Fi</h3>
+                            <p class="font-body-md text-body-md text-on-surface-variant">Seamless connectivity in every
+                                corner of our lush estate.</p>
+                        </div>
+                        <!-- King Bed -->
+                        <div
+                            class="bg-surface p-10 group hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 reveal reveal-delay-2">
+                            <span
+                                class="material-symbols-outlined text-secondary text-4xl mb-6 group-hover:scale-110 transition-transform">bed</span>
+                            <h3 class="font-label-md text-label-md text-primary mb-2">King-Sized Comfort</h3>
+                            <p class="font-body-md text-body-md text-on-surface-variant">Orthopedic support layered with
+                                800-thread-count Egyptian cotton.</p>
+                        </div>
+                        <!-- Garden -->
+                        <div
+                            class="bg-surface p-10 group hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 reveal reveal-delay-3">
+                            <span
+                                class="material-symbols-outlined text-secondary text-4xl mb-6 group-hover:scale-110 transition-transform">psychology_alt</span>
+                            <h3 class="font-label-md text-label-md text-primary mb-2">Garden Access</h3>
+                            <p class="font-body-md text-body-md text-on-surface-variant">Private courtyards that breathe
+                                with the surrounding rainforest.</p>
+                        </div>
+                        <!-- Climate -->
+                        <div
+                            class="bg-surface p-10 group hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 reveal">
+                            <span
+                                class="material-symbols-outlined text-secondary text-4xl mb-6 group-hover:scale-110 transition-transform">thermostat</span>
+                            <h3 class="font-label-md text-label-md text-primary mb-2">Climate Control</h3>
+                            <p class="font-body-md text-body-md text-on-surface-variant">Silent, smart technology
+                                maintaining your perfect atmosphere.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Experience Section -->
+            <section id="experience"
+                class="relative py-section-gap h-[80vh] flex items-center justify-center overflow-hidden">
+                <div class="absolute inset-0 parallax-container">
+                    <img id="experience-hero" class="w-full h-[120%] object-cover absolute top-[-10%] parallax-img"
+                        data-alt="An atmospheric night shot of the Luxura Woods boutique hotel exterior. The architecture features modern floating concrete planes and warm wood slats, glowing with soft amber recessed lighting. Tall palm trees are silhouetted against a deep twilight sky, and a thin wisp of mountain mist hangs in the air. The scene is incredibly peaceful and luxurious."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDK6NCC0cGMVQjLVkiLcgALUcNunP-OhOmoV8ad3z51E7Q9--1GDeFpO-_iK0NAcXjXBV1OMN2fPOMgNchggpwbHGvqHtLvU0VTuRYYAUZjfzcVbgrOP8r_iC71f7I9Vk4vjGayNryYTjIqWCUqGrsC-iu-PvJzGFs-xce3hBssp54KetYOUlPuovoJtSIs5rnyRaPpH-2MaKEwTVSCpWHAymU0pT3iDcJZsMtxvqIhzhVY2v7y5gRC">
+                    <div class="absolute inset-0 bg-black/40"></div>
+                </div>
+                <div class="relative z-10 text-center text-white px-margin-mobile reveal">
+                    <span class="font-label-md text-label-md uppercase tracking-[0.3em] mb-6 block">The Nightfall
+                        Ritual</span>
+                    <h2 class="font-headline-xl text-headline-xl mb-10">Experience Serenity</h2>
+                    <button
+                        class="px-12 py-5 border border-white text-white font-label-md text-label-md hover:bg-white hover:text-primary transition-all hover:scale-105 active:scale-95">
+                        Explore the Grounds
+                    </button>
+                </div>
+            </section>
+
+            <!-- Testimonial Section -->
+            <section id="testimonials" class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-bright">
+                <div class="max-w-4xl mx-auto text-center reveal">
+                    <span class="material-symbols-outlined text-secondary/30 text-6xl mb-8"
+                        style="font-variation-settings: &quot;FILL&quot; 1;">format_quote</span>
+                    <blockquote class="font-headline-lg text-headline-lg text-primary italic leading-relaxed mb-8">
+                        "Luxura Woods isn't just a hotel; it's a breath of fresh air for the soul. The attention to
+                        natural materiality and the silent, impeccable service made our stay truly transformative."
+                    </blockquote>
+                    <cite class="not-italic font-label-md text-label-md text-secondary tracking-widest">
+                        ELARA VANCE — TRAVEL &amp; LEISURE MAGAZINE
+                    </cite>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="bg-surface-container-highest py-section-gap px-margin-mobile md:px-margin-desktop">
+                <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-gutter">
+                    <div class="space-y-6">
+                        <div class="font-headline-lg text-headline-lg text-secondary">Luxura Woods</div>
+                        <p class="font-body-md text-body-md text-on-surface-variant max-w-xs">
+                            Redefining the relationship between luxury hospitality and the natural world.
+                        </p>
+                        <div class="flex gap-4">
+                            <a class="w-10 h-10 flex items-center justify-center border border-outline/20 hover:border-secondary hover:text-secondary transition-all hover:scale-110"
+                                href="#">
+                                <span class="material-symbols-outlined text-sm">public</span>
+                            </a>
+                            <a class="w-10 h-10 flex items-center justify-center border border-outline/20 hover:border-secondary hover:text-secondary transition-all hover:scale-110"
+                                href="#">
+                                <span class="material-symbols-outlined text-sm">camera</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <h4 class="font-label-md text-label-md text-primary">Discover</h4>
+                        <ul class="space-y-3">
+                            <li class=""><a class="text-on-surface-variant hover:text-secondary transition-colors"
+                                    href="#">Our Suites</a></li>
+                            <li class=""><a class="text-on-surface-variant hover:text-secondary transition-colors"
+                                    href="#">Dining Experience</a></li>
+                            <li class=""><a class="text-on-surface-variant hover:text-secondary transition-colors"
+                                    href="#">Wellness &amp; Spa</a></li>
+                            <li class=""><a class="text-on-surface-variant hover:text-secondary transition-colors"
+                                    href="#">Local Guides</a></li>
+                        </ul>
+                    </div>
+                    <div class="space-y-4">
+                        <h4 class="font-label-md text-label-md text-primary">Company</h4>
+                        <ul class="space-y-3">
+                            <li class=""><a class="text-on-surface-variant hover:text-secondary transition-colors"
+                                    href="#">Sustainability</a></li>
+                            <li class=""><a class="text-on-surface-variant hover:text-secondary transition-colors"
+                                    href="#">Careers</a></li>
+                            <li class=""><a class="text-on-surface-variant hover:text-secondary transition-colors"
+                                    href="#">Press Kit</a></li>
+                            <li class=""><a class="text-on-surface-variant hover:text-secondary transition-colors"
+                                    href="#">Contact Us</a></li>
+                        </ul>
+                    </div>
+                    <div class="space-y-6">
+                        <h4 class="font-label-md text-label-md text-primary">Newsletter</h4>
+                        <p class="font-body-md text-body-md text-on-surface-variant">Join our circle for seasonal
+                            updates and sanctuary insights.</p>
+                        <div class="flex border-b border-outline/30 pb-2 group">
+                            <input
+                                class="bg-transparent border-none w-full focus:ring-0 px-0 placeholder:text-outline-variant"
+                                placeholder="Email Address" type="email">
+                            <button class="text-secondary group-hover:translate-x-2 transition-transform">
+                                <span class="material-symbols-outlined">east</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="max-w-7xl mx-auto mt-24 pt-8 border-t border-outline/10 flex flex-col md:flex-row justify-between items-center gap-4">
+                    <p class="font-label-md text-label-md text-on-surface-variant">© 2024 Luxura Woods Boutique Hotel.
+                        All rights reserved.</p>
+                    <div class="flex gap-8">
+                        <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors"
+                            href="#">Privacy Policy</a>
+                        <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors"
+                            href="#">Terms of Service</a>
+                    </div>
+                </div>
+            </footer>
+        </div>
+
+    </div>
+
+    <script type="module" src="main.js"></script>
+</body>
+
+</html>

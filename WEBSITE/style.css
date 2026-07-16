@@ -1,0 +1,225 @@
+/* --- Design System Variables --- */
+:root {
+    --bg-color: #0b0c10;
+    --bg-darker: #060709;
+    --primary-color: #d4af37;
+    /* Metallic Luxury Gold */
+    --primary-glow: rgba(212, 175, 55, 0.3);
+    --text-light: #f5f5f7;
+    --text-muted: #a1a1a6;
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* --- Base Reset & Setup --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    background: var(--bg-color);
+    color: var(--text-light);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    overflow-x: hidden;
+    background: var(--bg-color);
+}
+
+/* --- Custom Scrollbar --- */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-darker);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-color);
+}
+
+/* --- Preloader Screen --- */
+.preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: var(--bg-darker);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), visibility 0.8s;
+}
+
+.preloader.fade-out {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader-content {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 400px;
+    padding: 20px;
+}
+
+.loader-logo {
+    width: 80px;
+    height: 80px;
+    border: 1.5px solid var(--primary-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    box-shadow: 0 0 20px var(--primary-glow);
+    animation: pulse-ring 2.5s infinite alternate ease-in-out;
+}
+
+.loader-logo span {
+    font-family: var(--font-serif);
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    font-weight: 400;
+    margin-top: -4px;
+}
+
+.loader-title {
+    font-size: 2rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    color: var(--text-light);
+    font-weight: 600;
+}
+
+.loader-subtitle {
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    font-weight: 300;
+}
+
+.progress-container {
+    width: 280px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+    margin-top: 32px;
+    overflow: hidden;
+    position: relative;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--primary-color);
+    box-shadow: 0 0 8px var(--primary-color);
+    transition: width 0.15s cubic-bezier(0.1, 0.8, 0.2, 1);
+}
+
+.progress-text {
+    margin-top: 12px;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    font-weight: 400;
+    color: var(--primary-color);
+}
+
+/* --- Canvas Experience --- */
+#animation-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* --- Scroll Spacer --- */
+.scroll-spacer {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100vh;
+    /* Match the full viewport height since the animation autoplays */
+    pointer-events: none;
+}
+
+/* --- Keyframe Animations --- */
+@keyframes pulse-ring {
+    0% {
+        box-shadow: 0 0 10px var(--primary-glow);
+        transform: scale(0.98);
+    }
+
+    100% {
+        box-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
+        transform: scale(1.02);
+    }
+}
+
+/* --- Entrance Reveal Animations (Tailwind compatibility) --- */
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 1.0s cubic-bezier(0.25, 1, 0.5, 1), transform 1.0s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-delay-1 {
+    transition-delay: 0.15s;
+}
+
+.reveal-delay-2 {
+    transition-delay: 0.30s;
+}
+
+.reveal-delay-3 {
+    transition-delay: 0.45s;
+}
+
+/* --- Navigation Bar Transitions --- */
+#main-nav.scrolled {
+    background-color: rgba(251, 249, 244, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(67, 72, 67, 0.08);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+#main-nav.scrolled .nav-menu-link {
+    color: #334537 !important;
+    /* text-primary */
+}
+
+#main-nav.scrolled .nav-menu-link:hover {
+    color: #7e562e !important;
+    /* text-secondary */
+}
+
+#main-nav.scrolled .font-headline-lg {
+    color: #7e562e !important;
+    /* logo text turns text-secondary */
+}

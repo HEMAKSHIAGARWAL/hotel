@@ -1,0 +1,15 @@
+{
+    "name": "animated-hotel-website",
+    "version": "1.0.0",
+    "description": "Scroll animation website for a hotel room walkthrough",
+    "main": "main.js",
+    "type": "module",
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "preview": "vite preview"
+    },
+    "devDependencies": {
+        "vite": "^5.2.0"
+    }
+}

@@ -1,0 +1,13 @@
+{
+    "folders": [
+        {
+            "path": "../hotel website"
+        },
+        {
+            "path": "."
+        }
+    ],
+    "settings": {
+        "liveServer.settings.multiRootWorkspaceName": "Animated hotel website"
+    }
+}
